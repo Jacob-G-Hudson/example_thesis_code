@@ -1,9 +1,9 @@
-# re-analysis for thesis
-library(tidyverse)
-library(drc) 
-library(scales)     # Log axis
-library(synergyfinder)
-library(plotly)
+# Dependencies ----
+library(tidyverse)     # Data wrangling
+library(drc)           # Dose-response functions
+library(scales)        # Log axis
+library(synergyfinder) # Synergy functions
+library(plotly)        # Multiplotting
 
 
 # Functions ----
@@ -43,7 +43,7 @@ csv_read <- function(file, skip = 0, ...){
 }
 
 # Setup --------
-in_dir <- "./raw_data/OD600/"
+in_dir <- "./Drug_synergy/raw_data/"
 ic_threshold <- 50
 
 # Load data ----
@@ -278,7 +278,7 @@ ggsave(filename = "thesis_synergy_legend.svg",
        path     = "./data/graphs/thesis_pots/",
        units    = "cm")
 
-# Traditional FICI appears a bit pants so lets also do BLISS model ----
+# Also do BLISS model ----------------------------------------------------------
 drug_blocks <- OD600_plot_data %>%
   transmute(drug1    = drug,
             drug2    = "Rhamnolipid") %>%
