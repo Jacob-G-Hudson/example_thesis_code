@@ -1,7 +1,6 @@
 # re-analysis for thesis
 library(drc)         # DRC curve fit functions
-library(tidyverse)
-#library(usethis)    #github
+library(tidyverse)   # Data wrangling
 library(cowplot)     # multiplots
 library(rstatix)     # Statistical helper functions
 library(ggpubr)      # external p-values
@@ -9,12 +8,9 @@ library(patchwork)   # multiplots
 
 
 # Setup ----
-# only needs running first time to make github repo
-#use_github()
-
 ## ggplot
 my_theme <- theme_bw() +
-  theme(plot.title = element_text(hjust = 0.5),
+  theme(plot.title   = element_text(hjust = 0.5),
         axis.title.y = element_text(angle = 0,
                                     vjust = 0.5))
 # Functions --------------------------------------------------------------------
@@ -54,10 +50,10 @@ csv_read <- function(file, skip = 0, ...){
 }
 
 # Data  ------------------------------------------------------------------------
-well_key_v1 <- read.csv(file = "./raw_data/well_key.csv")
+well_key_v1 <- read.csv(file = "./IC50/raw_data/well_key.csv")
 
-raw_data <- lapply(X = as.list(list.files(path    = "./data/",
-                                          pattern = ".*\\.csv$",
+raw_data <- lapply(X = as.list(list.files(path    = "./IC50/raw_data/",
+                                          pattern = ".*\\d+\\.csv$",
                                           full.names = TRUE,
                                           ignore.case = TRUE)),
                    FUN = csv_read,
@@ -105,8 +101,8 @@ plot_data <- all_raw %>%
 # Calculate summary statistics--------------------------------------------------
 ## Get controls
 control_OD600 <- plot_data %>%
-  filter(notes == "fungi only control" ) %>%             #NB this is not how I've done it in othe scripts, but its to compensate for not adding 
-  group_by(Repeat, iron, time_h) %>%                     # iron to my "fungi control" wells
+  filter(notes == "fungi only control" ) %>%             
+  group_by(Repeat, iron, time_h) %>%                     
   summarise(raw_control_OD600       = mean(OD600),
             corrected_control_OD600 = mean(blank_corrected_OD600))
 
@@ -343,7 +339,7 @@ dose_response
 
 final_plot <- growth_curve / dose_response
 
-ggsave(filename = "./data/thesis_reanalysis.svg",
+ggsave(filename = "./IC50/data/thesis_reanalysis.svg",
        plot     = final_plot,
        width    = 21 - 2.54 - 2.54,
        height   = 29.7 - 2.54 - 2.54 - 2,
